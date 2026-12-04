@@ -12,7 +12,15 @@ public class ExerciseSetTwo : MonoBehaviour
     {
         if (numbers == null) { numbers = new int[] { 4, -1, 0, 8, 2 }; }
 
-        throw new NotImplementedException();
+        int contador = 0;
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            if (numbers[i] > 0)
+            {
+                contador++;
+            }
+        }
+        return contador;
     }
 
     // 2. Calcula el factorial de un entero no negativo. El factorial de 0 es 1.
@@ -20,7 +28,12 @@ public class ExerciseSetTwo : MonoBehaviour
     // Resultado esperado: 120
     private int CalculateFactorial(int number = 5)
     {
-        throw new NotImplementedException();
+        int resultado = 1;
+        for (int i = 1; i <= number; i++)
+        {
+            resultado = resultado * i;
+        }
+        return resultado;
     }
 
     // 3. Cuenta las vocales inglesas (a, e, i, o, u) de un texto, sin distinguir mayúsculas.
@@ -28,7 +41,16 @@ public class ExerciseSetTwo : MonoBehaviour
     // Resultado esperado: 5
     private int CountVowels(string text = "Murcielago")
     {
-        throw new NotImplementedException();
+        int contador = 0;
+        string minusculas = text.ToLower();
+        foreach (char letra in minusculas)
+        {
+            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u')
+            {
+                contador++;
+            }
+        }
+        return contador;
     }
 
     // 4. Comprueba si un texto es palíndromo, leyendo igual de izquierda a derecha y viceversa.
@@ -37,7 +59,12 @@ public class ExerciseSetTwo : MonoBehaviour
     // Resultado esperado: true
     private bool IsPalindrome(string text = "radar")
     {
-        throw new NotImplementedException();
+        string invertido = "";
+        for (int i = text.Length - 1; i >= 0; i--)
+        {
+            invertido = invertido + text[i];
+        }
+        return text == invertido;
     }
 
     // 5. Devuelve una lista nueva con los números pares de la lista recibida, en su orden original.
@@ -47,7 +74,15 @@ public class ExerciseSetTwo : MonoBehaviour
     {
         if (numbers == null) { numbers = new List<int> { 1, 2, 3, 4, 2 }; }
 
-        throw new NotImplementedException();
+        List<int> pares = new List<int>();
+        for (int i = 0; i < numbers.Count; i++)
+        {
+            if (numbers[i] % 2 == 0)
+            {
+                pares.Add(numbers[i]);
+            }
+        }
+        return pares;
     }
 
     // 6. Atiende a la primera persona de la cola: quítala y devuelve su nombre.
@@ -57,7 +92,13 @@ public class ExerciseSetTwo : MonoBehaviour
     {
         if (people == null) { people = new Queue<string>(new[] { "Ana", "Luis", "Sofía" }); }
 
-        throw new NotImplementedException();
+        if (people.Count == 0)
+        {
+            return "";
+        }
+        string siguiente = people.Peek();
+        people.Dequeue();
+        return siguiente;
     }
 
     // 7. Agrega la persona indicada al final de la cola y devuelve esa misma cola.
@@ -67,7 +108,8 @@ public class ExerciseSetTwo : MonoBehaviour
     {
         if (people == null) { people = new Queue<string>(new[] { "Ana", "Luis" }); }
 
-        throw new NotImplementedException();
+        people.Enqueue(person);
+        return people;
     }
 
     // 8. Cuenta cuántas veces aparece el número objetivo en el arreglo.
@@ -76,7 +118,15 @@ public class ExerciseSetTwo : MonoBehaviour
     {
         if (numbers == null) { numbers = new int[] { 2, 4, 2, 1, 2 }; }
 
-        throw new NotImplementedException();
+        int contador = 0;
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            if (numbers[i] == target)
+            {
+                contador++;
+            }
+        }
+        return contador;
     }
 
     // 9. Suma los números enteros desde 1 hasta el número indicado, incluyéndolo.
@@ -84,7 +134,12 @@ public class ExerciseSetTwo : MonoBehaviour
     // Resultado esperado: 15
     private int SumUpTo(int number = 5)
     {
-        throw new NotImplementedException();
+        int suma = 0;
+        for (int i = 1; i <= number; i++)
+        {
+            suma = suma + i;
+        }
+        return suma;
     }
 
     // 10. Devuelve una nueva cadena con los caracteres del texto en orden inverso.
@@ -92,8 +147,12 @@ public class ExerciseSetTwo : MonoBehaviour
     // Resultado esperado: "aloH"
     private string ReverseText(string text = "Hola")
     {
-        throw new NotImplementedException();
+        string resultado = "";
+        for (int i = text.Length - 1; i >= 0; i--)
+        {
+            resultado = resultado + text[i];
+        }
+        return resultado;
     }
 
-    #endregion Methods
 }

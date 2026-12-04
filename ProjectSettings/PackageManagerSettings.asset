@@ -38,7 +38,13 @@ MonoBehaviour:
     m_Modified: 0
     m_ErrorMessage: 
     m_UserModificationsEntityId:
+<<<<<<< Updated upstream
       m_rawData: 568105589213756448
     m_OriginalEntityId:
       m_rawData: 568105589213756446
+=======
+      m_rawData: 568105589213756472
+    m_OriginalEntityId:
+      m_rawData: 568105589213756470
+>>>>>>> Stashed changes
   m_LoadAssets: 0

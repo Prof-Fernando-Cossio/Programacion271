@@ -29,27 +29,39 @@ public class ExerciseSkeleton : MonoBehaviour
     // Ejemplo: "7 es impar".
     private bool IsEven(int number = 7)
     {
-
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        bool tmp;
+        if (number % 2 == 0) { tmp = true; }
+        else
+        {
+            tmp = false;
+        }
+        Debug.Log(tmp);
+        return tmp;
     }
 
     // 2. Muestra el mayor de los tres números. Considera que pueden ser iguales.
     // Resultado esperado: 12
     private int FindLargestOfThree(int firstNumber = 12, int secondNumber = 12, int thirdNumber = 5)
     {
-
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        int tmp = firstNumber;
+        if (tmp < secondNumber) { tmp = secondNumber; }
+        if (tmp < thirdNumber) { tmp = thirdNumber; }
+        Debug.Log(tmp);
+        return tmp;
     }
 
     // 3. Muestra una cuenta regresiva desde el valor inicial no negativo hasta cero, un mensaje por número.
     // Resultado esperado: [5, 4, 3, 2, 1, 0]
     private List<int> CreateCountdown(int start = 5)
     {
+        List<int> tmp = new List<int>();
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        for (int i = start; i >= 0; i--)
+        {
+            tmp.Add(i);
+            Debug.Log(i);
+        }
+        return tmp;
     }
 
     // 4. Recorre el arreglo y muestra la suma de todos sus elementos.
@@ -59,8 +71,15 @@ public class ExerciseSkeleton : MonoBehaviour
     {
         if (numbers == null) { numbers = new int[] { 3, 5, 2, 8, 1 }; }
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        int sum = 0;
+        //int resultado = numbers.Sum();
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            sum += numbers[i];
+        }
+        Debug.Log("Suma Total: " + sum);
+        //Debug.Log("Usando sum(): " + resultado);
+        return sum;
     }
 
     // 5. Busca el objetivo en el arreglo y muestra si se encuentra o no.
@@ -68,9 +87,17 @@ public class ExerciseSkeleton : MonoBehaviour
     private bool ContainsNumber(int[] numbers = null, int target = 2)
     {
         if (numbers == null) { numbers = new int[] { 4, 9, 2, 7 }; }
-
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        bool found = false;
+        for (int i = 0; i < numbers.Length; i++)
+        {
+            if (numbers[i] == target)
+            {
+                found = true;
+                break;
+            }
+        }
+        Debug.Log("Se encuntra el " + target + "? " + found);
+        return found;
     }
 
     // 6. Cuenta cuántas veces aparece "Ana" y muestra el resultado.
@@ -79,8 +106,16 @@ public class ExerciseSkeleton : MonoBehaviour
     {
         if (names == null) { names = new string[] { "Ana", "Luis", "Ana", "Sofía" }; }
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        int count = 0;
+        for (int i = 0; i < names.Length; i++)
+        {
+            if (names[i] == "Ana")
+            {
+                count++;
+            }
+        }
+        Debug.Log("Ana aparece " + count + " veces");
+        return count;
     }
 
     // 7. Muestra cada número en orden inverso, sin modificar la lista original.
@@ -89,8 +124,12 @@ public class ExerciseSkeleton : MonoBehaviour
     {
         if (numbers == null) { numbers = new List<int> { 1, 2, 3 }; }
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        List<int> reversed = new List<int>();
+        for (int i = numbers.Count - 1; i >= 0; i--)
+        {
+            reversed.Add(numbers[i]);
+        }
+        return reversed;
     }
 
     // 8. Recorre el diccionario y muestra cada objeto con su cantidad.
@@ -100,8 +139,11 @@ public class ExerciseSkeleton : MonoBehaviour
     {
         if (inventory == null) { inventory = new Dictionary<string, int> { { "Pociones", 3 }, { "Llaves", 2 }, { "Espadas", 1 } }; }
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        foreach (var item in inventory)
+        {
+            Debug.Log(item.Key + ": " + item.Value);
+        }
+        return inventory;
     }
 
     // 9. Encuentra y muestra el número mayor de la lista no vacía.
@@ -110,8 +152,15 @@ public class ExerciseSkeleton : MonoBehaviour
     {
         if (numbers == null) { numbers = new List<int> { -4, 12, 7, 12, 3 }; }
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        int mayor = numbers[0];
+        for (int i = 1; i < numbers.Count; i++)
+        {
+            if (numbers[i] > mayor)
+            {
+                mayor = numbers[i];
+            }
+        }
+        return mayor;
     }
 
     // 10. Agrega los números sin repetir a la lista uniqueNumbers y muestra sus elementos.
@@ -120,11 +169,17 @@ public class ExerciseSkeleton : MonoBehaviour
     private List<int> GetUniqueNumbers(List<int> numbers = null)
     {
         if (numbers == null) { numbers = new List<int> { 3, 1, 3, 2, 1, 4 }; }
-        List<int> uniqueNumbers = new List<int>();
 
-        // Escribe tu solución aquí y devuelve el resultado.
-        throw new System.NotImplementedException();
+        List<int> uniqueNumbers = new List<int>();
+        foreach (int num in numbers)
+        {
+            if (!uniqueNumbers.Contains(num))
+            {
+                uniqueNumbers.Add(num);
+            }
+        }
+        return uniqueNumbers;
+
     }
 
-    #endregion Methods
 }
